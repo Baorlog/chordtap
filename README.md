@@ -1,72 +1,62 @@
 # ChordTap
 
-Bấm vài chữ cái ra hợp âm, chơi bằng âm thanh piano và guitar thu sẵn.
+Gõ phím là ra hợp âm piano / guitar bằng sample thật. Đệm hát nhanh, không cần biết đàn.
+
+Tap a few letter keys to play piano or guitar chords in the browser: real samples, low latency, auto accompaniment patterns.
 
 ## Chạy
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5390
 ```
 
-Mở địa chỉ Vite in ra (http://localhost:5390). Tắt bộ gõ tiếng Việt khi chơi.
+Tắt bộ gõ tiếng Việt trước khi chơi.
 
-## Phím
+## Chơi thế nào
+
+Bro chỉ cần:
+
+- Bấm `C` → đô trưởng. Giữ là vang, nhả là tắt.
+- Thêm phím loại khi đang giữ (bấm trước hay sau đều được):
+  - `M` = thứ (`A M` → Am)
+  - `7` = bảy (`G 7` → G7, `A M 7` → Am7)
+  - `J` = maj7
+  - `S` hoặc `4` = sus4, `2` = sus2
+  - `4 7` = 7sus4
+- Thăng: `Shift` hoặc `.`. Giáng: `Ctrl` hoặc `,` (`Shift F M` → F#m).
+- `↑` `↓` dịch tông cả bài, `0` về tông gốc.
+- `←` `→` đổi kiểu đệm, `Tab` đổi piano / guitar.
+- Bấm `P` để giữ vang. Lúc đó nhả phím vẫn vang, kiểu có nhịp vẫn chạy tiếp.
+
+Thế thôi. Phần còn lại:
 
 | Phím | Tác dụng |
 |---|---|
-| `C D E F G A B` | Hợp âm trưởng |
-| `M` | Thứ (`A+M` → Am) |
-| `7` | Bảy (`G+7` → G7, `A+M+7` → Am7) |
-| `J` | maj7 (`C+J` → Cmaj7) |
-| `S` / `4` | sus4 (`C+4+7` → C7sus4) |
-| `2` | sus2 |
-| `Shift` / `.` | Thăng (`Shift+F+M` → F#m) |
-| `Ctrl` / `,` | Giáng (`Ctrl+B` → Bb) |
-| `↑` `↓` | Nâng / hạ nửa tông (giữ cho cả bài), `0` về tông gốc |
-| `Tab` | Đổi Piano / Guitar |
-| `←` `→` | Đổi kiểu chơi (áp dụng từ hợp âm tiếp theo) |
-| `P` | Giữ vang (pedal piano / để vang guitar) |
-| `K` `I` | Xuống / lên quãng tay phải (Thấp / Giữa / Cao) |
-| `F1` `F2` `F3` | Chọn thẳng quãng Thấp / Giữa / Cao |
-| Giữ `U` | Riêng hợp âm đang bấm lên thêm 1 quãng |
-| `L` | Bass piano trầm (E1–D#2) / gần (E2–D#3) |
-| `-` `=` | Âm lượng |
-| `[` `]` | Giảm / tăng BPM 5, `T` tap tempo |
+| `K` `I` / `F1` `F2` `F3` | Hạ / nâng quãng, hoặc chọn thẳng Thấp / Giữa / Cao |
+| Giữ `U` | Riêng hợp âm đang bấm lên 1 quãng |
+| `L` | Bass piano trầm / gần |
+| `-` `=` | Âm lượng (đẩy được quá 0 dB) |
+| `[` `]` / `T` | BPM ±5 / gõ tempo |
 | `Space` / `Esc` | Dừng |
 
-**Thời điểm phát tiếng:** bấm nốt gốc là phát ngay. Bấm thêm phím loại khi còn giữ nốt gốc thì hợp âm đổi tại chỗ (chỉ nhả nốt khác và đánh nốt mới), nên `A` rồi `M` hay `M` rồi `A` đều ra Am.
+## Kiểu đệm
 
-## Kiểu chơi
+- **Piano:** bấm, cơ bản 4/4, tay trái rải 4 / 8, rải ballad, pop, alberti, valse, slow rock
+- **Guitar:** quạt, ballad (`D . D U . U D U`), chặn tiếng, rải ballad, rải bass đôi, rải 6/8, rải bóp, Mexico, valse, slow rock
 
-- Piano: Bấm (block), Cơ bản 4/4 (phách 1 hai tay, 2–4 tay phải), Tay trái rải 4 (trầm–giữa–cao–giữa), Tay trái rải 8 (trầm–giữa–cao–giữa–cao–giữa–cao–giữa), Rải ballad (tay phải giữ cả ô, tay trái B–giữa–cao–giữa–cao hẳn–giữa–cao–giữa), Đệm pop 4/4, Rải lên–xuống, Alberti, Valse 3/4, Slow rock 12/8
-- Guitar: Quạt 1 lần, Ballad / Pop (`D . D U . U D U`), Chặn tiếng (`D . X U . U X U`), Rải ballad, Rải bass đôi, Rải ballad 6/8 (`B 3 2 1 2 3`), Rải bóp, Mexico (`B D X U B2 D X U`), Valse 3/4, Slow rock 12/8
+Đổi hợp âm giữa chừng không reset nhịp: nốt đang vang chơi nốt, hợp âm mới vào từ bước sau. Muốn thêm kiểu mới thì sửa [src/modes.js](src/modes.js).
 
-Giữ phím thì vang, nhả là ngắt (trừ khi bật giữ vang). Kiểu có nhịp: bấm hợp âm mới khi điệu đang chạy (bấm liền tay hoặc đang giữ vang) thì nốt đang vang chơi nốt, hợp âm mới vào từ bước kế tiếp, không reset nhịp.
+## Code
 
-`X` = đập chặn: tắt hết dây đang vang, kêu "phịch", im đến cú gảy sau.
+Vite + [Tone.js](https://tonejs.github.io/), không có backend, mọi thứ chạy trong trình duyệt.
 
-Quãng guitar: Thấp = hợp âm mở, Giữa / Cao = thế chặn cao dần trên cần (dáng E, A, D).
+- [src/chords.js](src/chords.js): dựng hợp âm, dịch tông, thế bấm piano / guitar
+- [src/modes.js](src/modes.js): các kiểu đệm
+- [src/player.js](src/player.js): phát sample, chạy nhịp
+- [src/input.js](src/input.js), [src/main.js](src/main.js): phím và giao diện
 
-Guitar dùng thế bấm thật: hợp âm mở cho C/D/G/A/E…, còn lại là hợp âm chặn dáng E hoặc A ở ngăn thấp nhất.
+## Ghi nguồn sample
 
-Thêm kiểu mới trong [src/modes.js](src/modes.js).
-
-## Cấu trúc
-
-- [src/chords.js](src/chords.js): nhạc lý, dựng hợp âm, dịch tông, thế bấm piano (chọn đảo phím gần hợp âm trước)
-- [src/input.js](src/input.js): đọc tổ hợp phím, xử lý thời điểm phát
-- [src/modes.js](src/modes.js): các kiểu chơi
-- [src/player.js](src/player.js): sampler Tone.js, lặp theo nhịp
-
-## Lộ trình
-
-1. ~~Piano, block, các kiểu đệm~~
-2. ~~Guitar với thế bấm thật, điệu quạt / rải~~
-3. Quạt tay (phím quạt xuống / lên), thêm điệu (Bolero, Bossa…)
-4. Kiểu chơi tự viết bằng chuỗi (`D.DU.UDU`), đổi phím, PWA chạy offline
-
-## Ghi nguồn
-
-- Piano: [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3), Alexander Holm, CC-BY 3.0.
-- Guitar: [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments) (guitar-acoustic), Nicholaus Brosowsky, CC-BY 3.0.
+- Piano: [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3), Alexander Holm, CC-BY 3.0
+- Guitar: [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments), Nicholaus Brosowsky, CC-BY 3.0
