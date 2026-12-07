@@ -60,3 +60,7 @@ Vite + [Tone.js](https://tonejs.github.io/). No backend, everything runs in the 
 
 - Piano: [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, CC-BY 3.0
 - Guitar: [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments) by Nicholaus Brosowsky, CC-BY 3.0
+
+## License
+
+Code: [MIT](LICENSE). Samples in `public/samples/` keep their own CC-BY 3.0 licenses (see credits above).
