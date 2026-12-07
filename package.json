@@ -1,0 +1,20 @@
+{
+  "name": "chordtap",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "Bấm vài chữ cái ra hợp âm, âm thanh piano thu sẵn",
+  "dependencies": {
+    "tone": "^15.1.22"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  },
+  "type": "module",
+  "private": true
+}
