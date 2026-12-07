@@ -25,7 +25,7 @@ export function isModifierKey(code) {
 }
 
 // Quãng tay phải: 0 thấp, 1 giữa, 2 cao (3 = cao + giữ U)
-export const LEVEL_NAMES = ['Thấp', 'Giữa', 'Cao', 'Cao nữa'];
+export const LEVEL_NAMES = ['Low', 'Mid', 'High', 'Higher'];
 
 const SHARP_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const FLAT_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];

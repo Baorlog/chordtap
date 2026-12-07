@@ -9,7 +9,7 @@ npm install
 npm run dev      # http://localhost:5390
 ```
 
-If you use a Vietnamese (or any IME) input method, turn it off while playing.
+Turn off any IME / non-Latin input method while playing.
 
 ## How to play
 
@@ -44,8 +44,6 @@ That's it. The rest:
 - **Guitar:** single strum, ballad (`D . D U . U D U`), palm slap, fingerpicking ballad, alternating bass, 6/8 picking, pinch, Mexico, waltz, slow rock
 
 Changing chords mid-pattern doesn't reset the beat: ringing notes finish, the new chord joins on the next step. Add your own patterns in [src/modes.js](src/modes.js).
-
-The app UI is in Vietnamese.
 
 ## Code
 

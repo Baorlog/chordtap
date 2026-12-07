@@ -143,18 +143,18 @@ async function setInstrument(id) {
   persist();
   document.body.dataset.inst = id;
   document.querySelectorAll('#inst button').forEach((b) => b.classList.toggle('active', b.dataset.inst === id));
-  $('#pedal-label').textContent = id === 'guitar' ? 'Để vang' : 'Giữ vang (pedal)';
+  $('#pedal-label').textContent = id === 'guitar' ? 'Let ring' : 'Sustain pedal';
   drawShape(null);
   renderModes();
   setLevel(state.levels[id]);
   const st = $('#status');
   if (!player.banks[id].buffers.size) {
-    st.textContent = `Đang tải ${INSTRUMENTS[id].name.toLowerCase()}…`;
+    st.textContent = `Loading ${INSTRUMENTS[id].name.toLowerCase()}…`;
     st.className = '';
   }
   await player.setInstrument(id);
   if (state.inst === id) {
-    st.textContent = 'Sẵn sàng';
+    st.textContent = 'Ready';
     st.className = 'ok';
   }
 }
@@ -182,11 +182,6 @@ function setMode(i) {
   renderModes();
 }
 
-const half = (n) => {
-  const whole = Math.floor(n / 2);
-  const h = n % 2 ? '½' : '';
-  return whole ? `${whole}${h}` : h;
-};
 function setLevel(l) {
   state.levels[state.inst] = Math.max(0, Math.min(2, l));
   document.querySelectorAll('#level button').forEach((x) => x.classList.toggle('active', +x.dataset.level === state.levels[state.inst]));
@@ -197,7 +192,7 @@ document.querySelectorAll('#level button').forEach((x) => (x.onclick = () => set
 function renderTranspose() {
   const s = state.transpose;
   const el = $('#transpose');
-  el.textContent = s === 0 ? 'Tông gốc' : `${s < 0 ? 'Hạ' : 'Nâng'} ${half(Math.abs(s))} tông (${s > 0 ? '+' : ''}${s})`;
+  el.textContent = s === 0 ? 'Original key' : `${s < 0 ? 'Down' : 'Up'} ${Math.abs(s)} semitone${Math.abs(s) > 1 ? 's' : ''} (${s > 0 ? '+' : ''}${s})`;
   el.classList.toggle('shifted', s !== 0);
 }
 
@@ -286,7 +281,7 @@ function playChord(rootCode, held, morph) {
   if (state.inst === 'guitar') drawShape(v);
 
   $('#chord').textContent = chord.name;
-  $('#typed').textContent = state.transpose ? `bấm ${typed.typedName}` : '';
+  $('#typed').textContent = state.transpose ? `played ${typed.typedName}` : '';
   const el = $('#chord');
   el.classList.remove('hit');
   void el.offsetWidth;
@@ -300,7 +295,7 @@ function showLatency() {
   const ms = player.deviceLatencyMs;
   if (!ms) return;
   latencyShown = true;
-  $('#status').textContent = `Độ trễ loa ${ms} ms`;
+  $('#status').textContent = `Output latency ${ms} ms`;
   $('#status').className = ms > 60 ? 'warn' : 'ok';
 }
 

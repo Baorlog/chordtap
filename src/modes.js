@@ -11,15 +11,15 @@ const chord = (rh, vel, dur) => rh.map((note) => ({ note, vel, dur }));
 export const PIANO_MODES = [
   {
     id: 'block',
-    name: 'Bấm (block)',
-    desc: 'Mỗi lần bấm vang cả hợp âm 1 lần, tự gõ theo nhịp',
+    name: 'Block',
+    desc: 'Whole chord once per key press',
     once: true,
     build: (v) => [[{ note: v.bass, vel: 0.75, dur: 16 }, ...chord(v.rh, 0.7, 16)]],
   },
   {
     id: 'basic',
-    name: 'Cơ bản 4/4',
-    desc: 'Phách 1 bấm 2 tay, phách 2–4 tay phải',
+    name: 'Basic 4/4',
+    desc: 'Both hands on beat 1, right hand on beats 2–4',
     interval: '4n',
     build: (v) => [
       [{ note: v.bass, vel: 0.85, dur: 4 }, ...chord(v.rh, 0.62, 0.9)],
@@ -30,8 +30,8 @@ export const PIANO_MODES = [
   },
   {
     id: 'lh-4',
-    name: 'Tay trái rải 4',
-    desc: 'Tay phải đều 4 phách, tay trái trầm – giữa – cao – giữa',
+    name: 'LH arpeggio 4',
+    desc: 'RH chord on every beat, LH low – mid – high – mid',
     interval: '4n',
     build: (v) => {
       const [lo, mid, hi] = v.lh;
@@ -43,8 +43,8 @@ export const PIANO_MODES = [
   },
   {
     id: 'lh-8',
-    name: 'Tay trái rải 8',
-    desc: 'Tay phải đều 8 móc, tay trái trầm – giữa – cao – giữa – cao – giữa – cao – giữa',
+    name: 'LH arpeggio 8',
+    desc: 'RH chord on every eighth, LH low – mid – high – mid – high – mid – high – mid',
     interval: '8n',
     build: (v) => {
       const [lo, mid, hi] = v.lh;
@@ -56,8 +56,8 @@ export const PIANO_MODES = [
   },
   {
     id: 'lh-ballad',
-    name: 'Rải ballad',
-    desc: 'Tay phải bấm phách 1 giữ cả ô, tay trái B – giữa – cao – giữa – cao hẳn – giữa – cao – giữa',
+    name: 'Ballad arpeggio',
+    desc: 'RH holds the chord all bar, LH bass – mid – high – mid – top – mid – high – mid',
     interval: '8n',
     build: (v) => {
       const [lo, mid, hi] = v.lh;
@@ -71,8 +71,8 @@ export const PIANO_MODES = [
   },
   {
     id: 'pop',
-    name: 'Đệm pop 4/4',
-    desc: 'Bass phách 1 và 3, hợp âm chen giữa',
+    name: 'Pop 4/4',
+    desc: 'Bass on 1 and 3, chords in between',
     interval: '8n',
     build: (v) => {
       const C = (vel) => chord(v.rh, vel, 1.6);
@@ -90,8 +90,8 @@ export const PIANO_MODES = [
   },
   {
     id: 'arp',
-    name: 'Rải lên–xuống',
-    desc: 'Ballad: bass rồi rải nốt lên xuống, móc 8',
+    name: 'Up–down arpeggio',
+    desc: 'Bass then notes up and down, eighths',
     interval: '8n',
     build: (v) => {
       const r = v.rh;
@@ -111,7 +111,7 @@ export const PIANO_MODES = [
   {
     id: 'alberti',
     name: 'Alberti',
-    desc: 'Thấp – cao – giữa – cao, móc 8',
+    desc: 'Low – high – mid – high, eighths',
     interval: '8n',
     build: (v) => {
       const r = v.rh;
@@ -131,8 +131,8 @@ export const PIANO_MODES = [
   },
   {
     id: 'valse',
-    name: 'Valse 3/4',
-    desc: 'Bùm – chát – chát',
+    name: 'Waltz 3/4',
+    desc: 'Oom – pah – pah',
     interval: '4n',
     build: (v) => [
       [{ note: v.bass, vel: 0.85, dur: 1.5 }],
@@ -143,7 +143,7 @@ export const PIANO_MODES = [
   {
     id: 'slowrock',
     name: 'Slow rock 12/8',
-    desc: 'Chùm ba liên tục, bass phách 1 và 3',
+    desc: 'Steady triplets, bass on 1 and 3',
     interval: '8t',
     build: (v) => {
       const steps = [];
@@ -197,8 +197,8 @@ const bass2 = (g, vel = 0.65, dur = 4) => {
 export const GUITAR_MODES = [
   {
     id: 'g-strum',
-    name: 'Quạt 1 lần',
-    desc: 'Mỗi lần bấm quạt xuống 1 lần',
+    name: 'Single strum',
+    desc: 'One down strum per key press',
     once: true,
     build: (g) => [down(g, 0.8, 16)],
   },
@@ -211,35 +211,35 @@ export const GUITAR_MODES = [
   },
   {
     id: 'g-chop',
-    name: 'Chặn tiếng',
+    name: 'Slap',
     desc: 'D . X U . U X U',
     interval: '8n',
     build: (g) => [down(g, 0.8, 2), [], chop(g, 0.7), up(g, 0.5, 1), [], up(g, 0.5, 1), chop(g, 0.7), up(g, 0.5, 1)],
   },
   {
     id: 'g-pick',
-    name: 'Rải ballad',
+    name: 'Fingerpicking ballad',
     desc: 'Bass – 3 – 2 – 3 – 1 – 3 – 2 – 3',
     interval: '8n',
     build: (g) => [bass(g, 0.75, 8), pick(g, 3), pick(g, 2), pick(g, 3), pick(g, 1, 0.65), pick(g, 3), pick(g, 2), pick(g, 3)],
   },
   {
     id: 'g-pick-alt',
-    name: 'Rải bass đôi',
+    name: 'Alternating bass',
     desc: 'Bass – 3 – 2 – 3 – Bass 2 – 3 – 2 – 3',
     interval: '8n',
     build: (g) => [bass(g, 0.75, 4), pick(g, 3), pick(g, 2), pick(g, 3), bass2(g, 0.68, 4), pick(g, 3), pick(g, 2), pick(g, 3)],
   },
   {
     id: 'g-pick-68',
-    name: 'Rải ballad 6/8',
+    name: 'Fingerpicking 6/8',
     desc: 'Bass – 3 – 2 – 1 – 2 – 3',
     interval: '8n',
     build: (g) => [bass(g, 0.75, 6), pick(g, 3), pick(g, 2), pick(g, 1, 0.65), pick(g, 2, 0.55), pick(g, 3, 0.5)],
   },
   {
     id: 'g-pinch',
-    name: 'Rải bóp',
+    name: 'Pinch',
     desc: '(Bass+1) – 3 – 2 – 3 – (Bass 2+1) – 3 – 2 – 3',
     interval: '8n',
     build: (g) => [
@@ -252,7 +252,7 @@ export const GUITAR_MODES = [
   {
     id: 'g-mexico',
     name: 'Mexico',
-    desc: 'Bass – D – X – U – Bass 2 – D – X – U (X = đập chặn)',
+    desc: 'Bass – D – X – U – Bass 2 – D – X – U (X = slap)',
     interval: '8n',
     build: (g) => [
       bass(g, 0.8, 1), downTop(g, 0.6, 1), chop(g, 0.75), up(g, 0.5, 1),
@@ -261,15 +261,15 @@ export const GUITAR_MODES = [
   },
   {
     id: 'g-valse',
-    name: 'Valse 3/4',
-    desc: 'Bass – quạt – quạt',
+    name: 'Waltz 3/4',
+    desc: 'Bass – strum – strum',
     interval: '4n',
     build: (g) => [bass(g, 0.8, 2), downTop(g, 0.5, 1), downTop(g, 0.45, 1)],
   },
   {
     id: 'g-slowrock',
     name: 'Slow rock 12/8',
-    desc: 'Quạt xuống chùm ba, bass phách 1 và 3',
+    desc: 'Triplet down strums, bass on 1 and 3',
     interval: '8t',
     build: (g) => {
       const steps = [];

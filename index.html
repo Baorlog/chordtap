@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
             <button data-inst="piano" tabindex="-1">Piano</button>
             <button data-inst="guitar" tabindex="-1">Guitar</button>
           </div>
-          <div id="status">Đang tải…</div>
+          <div id="status">Loading…</div>
         </header>
 
         <div class="display">
@@ -24,13 +24,13 @@
         </div>
 
         <div class="panel">
-          <h2>Kiểu chơi</h2>
+          <h2>Patterns</h2>
           <div id="modes"></div>
         </div>
 
         <div class="panel controls">
           <label>
-            <span>Âm lượng</span>
+            <span>Volume</span>
             <input id="vol" type="range" min="-30" max="12" />
             <b id="vol-val"></b>
           </label>
@@ -41,42 +41,42 @@
             <button id="tap" tabindex="-1">Tap</button>
           </label>
           <div class="toggle-wrap">
-            <span><span id="pedal-label">Giữ vang (pedal)</span> <kbd>P</kbd></span>
+            <span><span id="pedal-label">Sustain pedal</span> <kbd>P</kbd></span>
             <button id="pedal" class="toggle" tabindex="-1" aria-pressed="false"><i></i></button>
           </div>
           <div class="toggle-wrap">
-            <span>Quãng <kbd>K</kbd> <kbd>I</kbd></span>
+            <span>Register <kbd>K</kbd> <kbd>I</kbd></span>
             <div id="level" class="seg">
-              <button data-level="0" tabindex="-1">Thấp</button>
-              <button data-level="1" tabindex="-1">Giữa</button>
-              <button data-level="2" tabindex="-1">Cao</button>
+              <button data-level="0" tabindex="-1">Low</button>
+              <button data-level="1" tabindex="-1">Mid</button>
+              <button data-level="2" tabindex="-1">High</button>
             </div>
           </div>
           <div class="toggle-wrap piano-only">
             <span>Bass <kbd>L</kbd></span>
             <div id="bass" class="seg">
-              <button data-bass="deep" tabindex="-1">Trầm</button>
-              <button data-bass="near" tabindex="-1">Gần</button>
+              <button data-bass="deep" tabindex="-1">Deep</button>
+              <button data-bass="near" tabindex="-1">Close</button>
             </div>
           </div>
         </div>
       </section>
 
       <aside class="help">
-        <h2>Hợp âm</h2>
+        <h2>Chords</h2>
         <dl>
-          <dt><kbd>C</kbd>…<kbd>B</kbd></dt><dd>Trưởng</dd>
-          <dt><kbd>M</kbd></dt><dd>Thứ</dd>
+          <dt><kbd>C</kbd>…<kbd>B</kbd></dt><dd>Major</dd>
+          <dt><kbd>M</kbd></dt><dd>Minor</dd>
           <dt><kbd>7</kbd></dt><dd>7 · m7</dd>
           <dt><kbd>J</kbd></dt><dd>maj7</dd>
           <dt><kbd>S</kbd> <kbd>4</kbd></dt><dd>sus4</dd>
           <dt><kbd>2</kbd></dt><dd>sus2</dd>
           <dt><kbd>4</kbd>+<kbd>7</kbd></dt><dd>7sus4</dd>
-          <dt><kbd>Shift</kbd> <kbd>.</kbd></dt><dd>Thăng #</dd>
-          <dt><kbd>Ctrl</kbd> <kbd>,</kbd></dt><dd>Giáng b</dd>
+          <dt><kbd>Shift</kbd> <kbd>.</kbd></dt><dd>Sharp #</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>,</kbd></dt><dd>Flat b</dd>
         </dl>
 
-        <h2>Ví dụ</h2>
+        <h2>Examples</h2>
         <dl>
           <dt><code>A M</code></dt><dd>Am</dd>
           <dt><code>A M 7</code></dt><dd>Am7</dd>
@@ -85,21 +85,21 @@
           <dt><code>Ctrl B</code></dt><dd>Bb</dd>
         </dl>
 
-        <h2>Điều khiển</h2>
+        <h2>Controls</h2>
         <dl>
-          <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Nâng / hạ ½ tông</dd>
-          <dt><kbd>0</kbd></dt><dd>Tông gốc</dd>
+          <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Transpose ±1 semitone</dd>
+          <dt><kbd>0</kbd></dt><dd>Original key</dd>
           <dt><kbd>Tab</kbd></dt><dd>Piano / Guitar</dd>
-          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Kiểu chơi</dd>
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Pattern</dd>
           <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>BPM ±5</dd>
           <dt><kbd>T</kbd></dt><dd>Tap tempo</dd>
-          <dt><kbd>P</kbd></dt><dd>Giữ vang</dd>
-          <dt><kbd>K</kbd> <kbd>I</kbd></dt><dd>Xuống / lên quãng</dd>
-          <dt><kbd>F1</kbd>–<kbd>F3</kbd></dt><dd>Quãng thấp / giữa / cao</dd>
-          <dt>Giữ <kbd>U</kbd></dt><dd>Hợp âm này lên 1 quãng</dd>
-          <dt><kbd>L</kbd></dt><dd>Bass trầm / gần</dd>
-          <dt><kbd>-</kbd> <kbd>=</kbd></dt><dd>Âm lượng</dd>
-          <dt><kbd>Space</kbd></dt><dd>Dừng</dd>
+          <dt><kbd>P</kbd></dt><dd>Sustain</dd>
+          <dt><kbd>K</kbd> <kbd>I</kbd></dt><dd>Register down / up</dd>
+          <dt><kbd>F1</kbd>–<kbd>F3</kbd></dt><dd>Low / mid / high register</dd>
+          <dt>Hold <kbd>U</kbd></dt><dd>This chord an octave up</dd>
+          <dt><kbd>L</kbd></dt><dd>Bass deep / close</dd>
+          <dt><kbd>-</kbd> <kbd>=</kbd></dt><dd>Volume</dd>
+          <dt><kbd>Space</kbd></dt><dd>Stop</dd>
         </dl>
       </aside>
     </div>
